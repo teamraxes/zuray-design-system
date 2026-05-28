@@ -85,6 +85,38 @@
     .screen-card .cap .go { flex-shrink: 0; width: 36px; height: 36px; border-radius: 999px; background: var(--brand-a08); color: var(--brand); display: flex; align-items: center; justify-content: center; }
     .device-tag { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(20,24,24,0.7); color: #fff; font-size: 11px; font-weight: 600; backdrop-filter: blur(4px); }
 
+    /* ---- Screen card v2: dual-view (desktop link + mobile modal) ---- */
+    .screen-card-v2 { background: var(--surface-2); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+    .screen-card-v2 .thumb { aspect-ratio: 16/10; background: #F1EFEA; overflow: hidden; position: relative; border-bottom: 1px solid var(--border); }
+    .screen-card-v2 .thumb .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--text-mute); font-size: 13px; text-align: center; padding: 0 16px; }
+    .screen-card-v2 .cap { padding: 16px 18px 12px; }
+    .screen-card-v2 .cap .t { font-family: var(--font-display); font-weight: 600; font-size: 16px; }
+    .screen-card-v2 .cap .d { font-size: 12px; color: var(--text-mute); margin-top: 3px; }
+    .view-row { display: flex; gap: 8px; padding: 0 18px 16px; }
+    .view-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border); background: #fff; color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; transition: background 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out); }
+    .view-btn:hover { background: var(--brand-a08); border-color: var(--brand); color: var(--brand); text-decoration: none; transform: translateY(-1px); }
+    .view-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* ---- Mobile preview modal ---- */
+    .mp-overlay { position: fixed; inset: 0; background: rgba(20,24,24,0.78); backdrop-filter: blur(8px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 24px; opacity: 0; transition: opacity 220ms var(--ease-out); }
+    .mp-overlay.open { display: flex; opacity: 1; }
+    .mp-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; max-height: 100%; }
+    .mp-header { display: flex; align-items: center; gap: 12px; color: #fff; font-size: 13px; font-family: var(--font-display); font-weight: 500; }
+    .mp-header .mp-dot { width: 6px; height: 6px; border-radius: 999px; background: #6FBF73; }
+    .mp-frame { width: 390px; height: 844px; max-width: calc(100vw - 48px); max-height: calc(100vh - 140px); background: #111; border-radius: 48px; padding: 12px; box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.06); position: relative; }
+    .mp-frame::before { content: ""; position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: 110px; height: 28px; background: #000; border-radius: 999px; z-index: 2; }
+    .mp-iframe { width: 100%; height: 100%; border: 0; border-radius: 36px; background: #fff; display: block; }
+    .mp-actions { display: flex; gap: 10px; }
+    .mp-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.12); color: #fff; font-size: 12px; font-weight: 500; text-decoration: none; border: 1px solid rgba(255,255,255,0.18); cursor: pointer; font-family: inherit; transition: background 160ms var(--ease-out); }
+    .mp-btn:hover { background: rgba(255,255,255,0.22); color: #fff; text-decoration: none; }
+    .mp-close { position: absolute; top: -8px; right: -8px; width: 36px; height: 36px; border-radius: 999px; background: #fff; color: var(--ink); border: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; line-height: 1; box-shadow: 0 6px 18px -4px rgba(0,0,0,0.4); }
+    .mp-close:hover { background: var(--brand); color: #fff; }
+    @media (max-width: 480px) {
+      .mp-frame { width: 320px; height: 640px; border-radius: 36px; padding: 8px; }
+      .mp-frame::before { width: 80px; height: 22px; top: 12px; }
+      .mp-iframe { border-radius: 28px; }
+    }
+
     footer { border-top: 1px solid var(--border); padding: 40px 0 64px; }
     footer .fl { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
     footer .fl .logo { height: 18px; }
@@ -309,24 +341,64 @@
         <p>Откройте любой экран — он полностью кликабельный: фильтры, выбор вариантов, вкладки, корзина, ховеры. На мобильном появляется нижнее меню.</p>
       </div>
       <div class="grid g-2">
-        <a class="screen-card" href="ui_kits/zuray-web/index.html" target="_blank" rel="noopener">
-          <div class="thumb"><span class="device-tag">Десктоп</span><span class="ph">Главная — бенто-хиро, категории, хиты</span></div>
-          <div class="cap"><div><div class="t">Главная</div><div class="d">Бенто-хиро · мозаика категорий · хиты · экскурсия</div></div><span class="go">→</span></div>
-        </a>
-        <a class="screen-card" href="ui_kits/zuray-web/catalog.html" target="_blank" rel="noopener">
-          <div class="thumb"><span class="device-tag">Десктоп</span><span class="ph">Каталог — фильтры + 4-кол. грид</span></div>
-          <div class="cap"><div><div class="t">Каталог</div><div class="d">Сайдбар фильтров · сортировка · чипы</div></div><span class="go">→</span></div>
-        </a>
-        <a class="screen-card" href="ui_kits/zuray-web/product.html" target="_blank" rel="noopener">
-          <div class="thumb"><span class="device-tag">Десктоп</span><span class="ph">Карточка товара — галерея, варианты, вкладки</span></div>
-          <div class="cap"><div><div class="t">Карточка товара</div><div class="d">Галерея · варианты · вкладки · доставка</div></div><span class="go">→</span></div>
-        </a>
-        <a class="screen-card" href="ui_kits/zuray-web/about.html" target="_blank" rel="noopener">
-          <div class="thumb"><span class="device-tag">Десктоп</span><span class="ph">О компании — редакционное бенто</span></div>
-          <div class="cap"><div><div class="t">О компании</div><div class="d">Статистика · хронология · инновации</div></div><span class="go">→</span></div>
-        </a>
+        <div class="screen-card-v2">
+          <div class="thumb"><span class="ph">Главная — бенто-хиро, категории, хиты</span></div>
+          <div class="cap"><div class="t">Главная</div><div class="d">Бенто-хиро · мозаика категорий · хиты · экскурсия</div></div>
+          <div class="view-row">
+            <a class="view-btn" href="ui_kits/zuray-web/index.html" target="_blank" rel="noopener" aria-label="Открыть Главную в десктопе">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              Десктоп
+            </a>
+            <button class="view-btn" type="button" data-mobile-preview="ui_kits/zuray-web/index.html" data-title="Главная" aria-label="Открыть Главную в мобильной версии">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+              Мобильная
+            </button>
+          </div>
+        </div>
+        <div class="screen-card-v2">
+          <div class="thumb"><span class="ph">Каталог — фильтры + 4-кол. грид</span></div>
+          <div class="cap"><div class="t">Каталог</div><div class="d">Сайдбар фильтров · сортировка · чипы</div></div>
+          <div class="view-row">
+            <a class="view-btn" href="ui_kits/zuray-web/catalog.html" target="_blank" rel="noopener" aria-label="Открыть Каталог в десктопе">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              Десктоп
+            </a>
+            <button class="view-btn" type="button" data-mobile-preview="ui_kits/zuray-web/catalog.html" data-title="Каталог" aria-label="Открыть Каталог в мобильной версии">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+              Мобильная
+            </button>
+          </div>
+        </div>
+        <div class="screen-card-v2">
+          <div class="thumb"><span class="ph">Карточка товара — галерея, варианты, вкладки</span></div>
+          <div class="cap"><div class="t">Карточка товара</div><div class="d">Галерея · варианты · вкладки · доставка</div></div>
+          <div class="view-row">
+            <a class="view-btn" href="ui_kits/zuray-web/product.html" target="_blank" rel="noopener" aria-label="Открыть Карточку товара в десктопе">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              Десктоп
+            </a>
+            <button class="view-btn" type="button" data-mobile-preview="ui_kits/zuray-web/product.html" data-title="Карточка товара" aria-label="Открыть Карточку товара в мобильной версии">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+              Мобильная
+            </button>
+          </div>
+        </div>
+        <div class="screen-card-v2">
+          <div class="thumb"><span class="ph">О компании — редакционное бенто</span></div>
+          <div class="cap"><div class="t">О компании</div><div class="d">Статистика · хронология · инновации</div></div>
+          <div class="view-row">
+            <a class="view-btn" href="ui_kits/zuray-web/about.html" target="_blank" rel="noopener" aria-label="Открыть О компании в десктопе">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              Десктоп
+            </a>
+            <button class="view-btn" type="button" data-mobile-preview="ui_kits/zuray-web/about.html" data-title="О компании" aria-label="Открыть О компании в мобильной версии">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+              Мобильная
+            </button>
+          </div>
+        </div>
       </div>
-      <p style="font-size:13px;color:var(--text-mute);margin-top:18px;">Совет: уменьшите окно браузера до ширины телефона — экраны перестроятся в мобильную версию.</p>
+      <p style="font-size:13px;color:var(--text-mute);margin-top:18px;">Кнопка «Мобильная» открывает экран в рамке телефона 390×844 прямо здесь — F12 не нужен.</p>
     </div>
   </section>
 
@@ -337,5 +409,58 @@
     </div>
   </footer>
 
+  <!-- ============ MOBILE PREVIEW MODAL ============ -->
+  <div class="mp-overlay" id="mpOverlay" role="dialog" aria-modal="true" aria-label="Мобильный предпросмотр">
+    <div class="mp-stage">
+      <div class="mp-header">
+        <span class="mp-dot"></span>
+        <span id="mpTitle">Мобильный предпросмотр</span>
+        <span style="opacity:0.6;">· 390 × 844</span>
+      </div>
+      <div class="mp-frame">
+        <button type="button" class="mp-close" id="mpClose" aria-label="Закрыть">×</button>
+        <iframe class="mp-iframe" id="mpIframe" src="about:blank" title="Мобильный предпросмотр" loading="lazy"></iframe>
+      </div>
+      <div class="mp-actions">
+        <a class="mp-btn" id="mpOpenNew" href="#" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+          Открыть в новой вкладке
+        </a>
+        <button type="button" class="mp-btn" id="mpCloseBtn">Закрыть (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var overlay = document.getElementById('mpOverlay');
+      var iframe = document.getElementById('mpIframe');
+      var title = document.getElementById('mpTitle');
+      var openNew = document.getElementById('mpOpenNew');
+      var closeBtns = [document.getElementById('mpClose'), document.getElementById('mpCloseBtn')];
+
+      function open(url, label) {
+        iframe.src = url;
+        title.textContent = label || 'Мобильный предпросмотр';
+        openNew.href = url;
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function close() {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+        setTimeout(function () { iframe.src = 'about:blank'; }, 220);
+      }
+
+      document.querySelectorAll('[data-mobile-preview]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          open(btn.getAttribute('data-mobile-preview'), btn.getAttribute('data-title'));
+        });
+      });
+      closeBtns.forEach(function (b) { if (b) b.addEventListener('click', close); });
+      overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) close(); });
+    })();
+  </script>
 </body>
 </html>
