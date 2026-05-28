@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Поля ввода</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 20px; background: var(--surface); color: var(--ink); font-family: var(--font-body); }
+  .label { font-size: 11px; color: var(--text-mute); font-family: var(--font-mono); margin-top: 4px; }
+  button { font-family: var(--font-body); cursor: pointer; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 10px; font-weight: 600; font-size: 14px; letter-spacing: -0.005em; padding: 0 18px; height: 44px; transition: all 200ms cubic-bezier(0.4,0,0.2,1); }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-deep); }
+  .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .btn-outline:hover { background: var(--ink); color: #fff; }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink-a06); }
+  .btn-lg { height: 52px; padding: 0 22px; font-size: 15px; }
+  .btn-sm { height: 36px; padding: 0 14px; font-size: 13px; }
+</style></head><body>
+    <div style="display:flex;flex-direction:column;gap:10px;max-width:340px;">
+      <input placeholder="Поиск по каталогу" style="height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-family:var(--font-body);font-size:14px;color:var(--ink);">
+      <input placeholder="Введите город — узнаем срок" style="height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--brand);background:var(--surface-2);font-family:var(--font-body);font-size:14px;color:var(--ink);outline:none;">
+      <div style="display:flex;align-items:center;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);overflow:hidden;height:44px;">
+        <button style="width:44px;height:44px;border:0;background:transparent;font-size:18px;color:var(--ink);">−</button>
+        <span style="flex:1;text-align:center;font-weight:600;">1</span>
+        <button style="width:44px;height:44px;border:0;background:transparent;font-size:18px;color:var(--ink);">+</button>
+      </div>
+    </div>
+    <div class="label" style="margin-top:10px;">обычное · фокус (брендовая рамка) · степпер количества (зоны нажатия 44×44)</div></body></html>

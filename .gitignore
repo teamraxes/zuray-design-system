@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+node_modules/
+
+# Working files — never publish
+uploads/
+screenshots/
+*.chat.md
+chat.md
+answers*.md

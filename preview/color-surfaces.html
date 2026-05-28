@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Поверхности</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 20px; background: var(--surface); color: var(--ink); font-family: var(--font-body); }
+  .row { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+  .label { font-size: 11px; color: var(--text-mute); font-family: var(--font-mono); letter-spacing: 0; margin-top: 6px; line-height: 1.3; }
+  .name { font-size: 12px; color: var(--ink); font-weight: 600; }
+  .meta { font-size: 11px; color: var(--text-mute); }
+</style></head><body>
+    <div class="row">
+      
+        <div style="flex:1;min-width:180px;">
+          <div style="height:96px;border-radius:14px;background:#F6F4EE;border:1px solid var(--border);"></div>
+          <div class="name" style="margin-top:8px;">Холст — тёплый белый</div>
+          <div class="label">--surface · #F6F4EE</div>
+          <div class="meta" style="margin-top:2px;">фон страницы</div>
+        </div>
+        <div style="flex:1;min-width:180px;">
+          <div style="height:96px;border-radius:14px;background:#FFFFFF;border:1px solid var(--border);"></div>
+          <div class="name" style="margin-top:8px;">Карточки — белый</div>
+          <div class="label">--surface-2 · #FFFFFF</div>
+          <div class="meta" style="margin-top:2px;">товарные карточки парят</div>
+        </div>
+        <div style="flex:1;min-width:180px;">
+          <div style="height:96px;border-radius:14px;background:#E8DEC8;border:1px solid var(--border);"></div>
+          <div class="name" style="margin-top:8px;">Тёплый беж</div>
+          <div class="label">--warm · #E8DEC8</div>
+          <div class="meta" style="margin-top:2px;">альтернативный фон секций</div>
+        </div>
+    </div></body></html>

@@ -1,0 +1,189 @@
+/* ==========================================================================
+   ZURAY Design System — Tokens
+   Brand: ООО «ЗУРАЙ» (zuray.ru) — производство кошачьей мебели
+   Variant C: Modern Manufacturer Bento
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ------------------------------------------------------------------ COLORS */
+  /* Brand */
+  --brand:            #1A7425;   /* deep forest green from logo */
+  --brand-deep:       #0E4818;   /* darkest — production heritage */
+  --accent-deep:      #2C5A2E;   /* "manufacturer" badges, footer chrome */
+
+  /* Surfaces */
+  --surface:          #F6F4EE;   /* warm white page bg, "cream with character" */
+  --surface-2:        #FFFFFF;   /* product cards lift above the cream */
+  --warm:             #E8DEC8;   /* warm beige — alt section bg, story strips */
+
+  /* Ink */
+  --ink:              #141818;   /* near-black with a cool tilt — never #000 */
+  --text-mute:        #6F6F6F;   /* secondary copy, captions */
+
+  /* Lines */
+  --border:           #DCDAD3;   /* hairline borders against cream */
+  --border-strong:    #C5C2B7;   /* dividers, focus rings on warm bg */
+
+  /* Status / functional */
+  --status-sale:      #EB0000;   /* SALE price, discount pills — functional only */
+  --status-success:   #1A7425;   /* re-uses brand */
+  --status-warning:   #C97A1A;   /* low stock, etc. */
+
+  /* Convenience tints (alpha overlays — use sparingly) */
+  --ink-a06:          rgba(20, 24, 24, 0.06);
+  --ink-a12:          rgba(20, 24, 24, 0.12);
+  --ink-a40:          rgba(20, 24, 24, 0.40);
+  --brand-a08:        rgba(26, 116, 37, 0.08);
+  --brand-a16:        rgba(26, 116, 37, 0.16);
+
+  /* ------------------------------------------------------------------ TYPE  */
+  /* Families */
+  --font-display:     'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body:        'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:        ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Scale (fluid where useful) */
+  --fs-hero:          clamp(2.5rem, 1.25rem + 6vw, 5.5rem);   /* 40–88 */
+  --fs-h1:            clamp(2rem, 1rem + 4vw, 3.5rem);        /* 32–56 */
+  --fs-h2:            1.75rem;                                /* 28    */
+  --fs-h3:            1.375rem;                               /* 22    */
+  --fs-h4:            1.125rem;                               /* 18    */
+  --fs-body:          1rem;                                   /* 16    */
+  --fs-body-sm:       0.9375rem;                              /* 15    */
+  --fs-caption:       0.8125rem;                              /* 13    */
+  --fs-overline:      0.75rem;                                /* 12    */
+
+  /* Tracking */
+  --tracking-display: -0.025em;
+  --tracking-body:    -0.005em;
+  --tracking-overline: 0.08em;
+
+  /* Line height */
+  --lh-display:       1.05;
+  --lh-tight:         1.2;
+  --lh-body:          1.55;
+
+  /* Weights */
+  --fw-regular:       400;
+  --fw-medium:        500;
+  --fw-semibold:      600;
+  --fw-bold:          700;
+
+  /* ------------------------------------------------------------------ SPACE */
+  --space-0:          0;
+  --space-1:          4px;
+  --space-2:          8px;
+  --space-3:          12px;
+  --space-4:          16px;
+  --space-5:          20px;
+  --space-6:          24px;
+  --space-8:          32px;
+  --space-10:         40px;
+  --space-12:         48px;
+  --space-16:         64px;
+  --space-20:         80px;
+  --space-24:         96px;
+
+  --bento-gap:        16px;
+  --bento-gap-mobile: 12px;
+  --section-rhythm:   clamp(3rem, 2rem + 4vw, 7rem);
+
+  /* Layout */
+  --max-w:            1440px;
+  --gutter:           24px;
+  --gutter-mobile:    16px;
+
+  /* ------------------------------------------------------------------ RADII */
+  --r-xs:             6px;
+  --r-sm:             10px;   /* buttons, inputs */
+  --r-md:             14px;
+  --r-lg:             16px;   /* cards */
+  --r-xl:             20px;   /* bento blocks */
+  --r-2xl:            28px;
+  --r-pill:           999px;
+
+  /* ------------------------------------------------------------------ SHADOWS */
+  --shadow-card:      0 1px 2px rgba(20, 24, 24, 0.06);
+  --shadow-card-hover:0 8px 24px -12px rgba(20, 24, 24, 0.18),
+                      0 2px 6px rgba(20, 24, 24, 0.06);
+  --shadow-pop:       0 16px 40px -16px rgba(20, 24, 24, 0.22);
+  --shadow-float:     0 6px 18px -6px rgba(20, 24, 24, 0.18);
+
+  /* ------------------------------------------------------------------ MOTION */
+  --ease-out:         cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-reveal:      cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro:        150ms;
+  --dur-hover:        200ms;
+  --dur-reveal:       450ms;
+  --stagger:          80ms;
+
+  /* ------------------------------------------------------------------ Z   */
+  --z-sticky:         20;
+  --z-header:         30;
+  --z-floating:       40;
+  --z-modal:          60;
+}
+
+/* ============================================================== SEMANTIC */
+/* Defaults applied to common HTML elements so writers can use plain markup */
+
+html {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--tracking-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+}
+
+h1, h2, h3, h4, .display {
+  font-family: var(--font-display);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-display);
+  font-weight: var(--fw-bold);
+  color: var(--ink);
+  margin: 0;
+}
+
+.hero       { font: var(--fw-bold) var(--fs-hero)/var(--lh-display) var(--font-display); letter-spacing: var(--tracking-display); }
+h1, .h1     { font-size: var(--fs-h1); }
+h2, .h2     { font-size: var(--fs-h2); }
+h3, .h3     { font-size: var(--fs-h3); font-weight: var(--fw-semibold); }
+h4, .h4     { font-size: var(--fs-h4); font-weight: var(--fw-semibold); line-height: var(--lh-tight); }
+
+p           { margin: 0 0 var(--space-4); color: var(--ink); }
+.text-mute  { color: var(--text-mute); }
+.caption    { font-size: var(--fs-caption); color: var(--text-mute); line-height: 1.45; }
+.overline   { font-size: var(--fs-overline); text-transform: uppercase; letter-spacing: var(--tracking-overline); color: var(--accent-deep); font-weight: var(--fw-semibold); }
+
+a           { color: var(--brand); text-decoration: none; }
+a:hover     { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+
+strong, b   { font-weight: var(--fw-semibold); }
+code, kbd, samp { font-family: var(--font-mono); font-size: 0.9em; }
+
+hr          { border: 0; border-top: 1px solid var(--border); margin: var(--space-8) 0; }
+
+::selection { background: var(--brand); color: #fff; }
+
+*:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

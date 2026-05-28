@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Логотип — wordmark</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; padding: 20px; background: var(--surface); color: var(--ink); font-family: var(--font-body); }
+  .label { font-size: 11px; color: var(--text-mute); font-family: var(--font-mono); margin-top: 4px; }
+  button { font-family: var(--font-body); cursor: pointer; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 10px; font-weight: 600; font-size: 14px; letter-spacing: -0.005em; padding: 0 18px; height: 44px; transition: all 200ms cubic-bezier(0.4,0,0.2,1); }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-primary:hover { background: var(--brand-deep); }
+  .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .btn-outline:hover { background: var(--ink); color: #fff; }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink-a06); }
+  .btn-lg { height: 52px; padding: 0 22px; font-size: 15px; }
+  .btn-sm { height: 36px; padding: 0 14px; font-size: 13px; }
+</style></head><body>
+    <div style="display:flex;gap:30px;align-items:center;flex-wrap:wrap;">
+      <div style="background:var(--surface);padding:20px 24px;border-radius:14px;border:1px solid var(--border);">
+        <img src="../assets/logo/zuray-logo.svg" style="height:48px;display:block;">
+      </div>
+      <div style="background:var(--ink);padding:20px 24px;border-radius:14px;">
+        <img src="../assets/logo/zuray-logo-white.svg" style="height:48px;display:block;">
+      </div>
+      <div style="background:var(--brand);padding:20px 24px;border-radius:14px;">
+        <img src="../assets/logo/zuray-logo-white.svg" style="height:48px;display:block;">
+      </div>
+    </div>
+    <div class="label" style="margin-top:12px;">логотип-надпись · брендовый зелёный по умолчанию · вариант currentColor инвертируется на тёмном и брендовом фоне</div></body></html>
